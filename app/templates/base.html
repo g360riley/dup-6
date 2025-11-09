@@ -2,160 +2,274 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GCSU MIS Starter Kit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Meme Finder{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <style>
         :root {
-            --gcsu-blue: #003399;
-            --gcsu-green: #006633;
-            --gcsu-light-blue: #e6f2ff;
-            --gcsu-light-green: #e6f7e6;
+            --primary-color: #ff4500;
+            --secondary-color: #1a1a1b;
+            --background: #030303;
+            --card-bg: #1a1a1b;
+            --text-primary: #d7dadc;
+            --text-secondary: #818384;
         }
-        
+
         body {
-            background: linear-gradient(135deg, var(--gcsu-light-blue) 0%, #ffffff 50%, var(--gcsu-light-green) 100%);
+            background-color: var(--background);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
-        .navbar-gcsu {
-            background: linear-gradient(90deg, var(--gcsu-blue) 0%, var(--gcsu-green) 100%);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 1rem 0;
+
+        .navbar {
+            background-color: var(--card-bg) !important;
+            border-bottom: 1px solid #343536;
         }
-        
+
         .navbar-brand {
+            color: var(--primary-color) !important;
             font-weight: bold;
-            font-size: 1.4rem;
-            color: white !important;
+            font-size: 1.5rem;
         }
-        
-        .navbar-brand:hover {
-            color: #f8f9fa !important;
-            transform: scale(1.05);
-            transition: all 0.3s ease;
+
+        .nav-link {
+            color: var(--text-primary) !important;
         }
-        
-        .navbar-nav .nav-link {
-            color: rgba(255, 255, 255, 0.9) !important;
-            font-weight: 500;
-            margin: 0 0.5rem;
-            padding: 0.5rem 1rem !important;
-            border-radius: 25px;
-            transition: all 0.3s ease;
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
         }
-        
-        .navbar-nav .nav-link:hover {
-            color: white !important;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-        
-        .container {
-            margin-top: 2rem;
-        }
-        
-        .alert {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .alert-danger {
-            background: linear-gradient(45deg, #dc3545, #c82333);
-            color: white;
-        }
-        
-        .alert-success {
-            background: linear-gradient(45deg, var(--gcsu-green), #28a745);
-            color: white;
-        }
-        
+
         .btn-primary {
-            background: linear-gradient(45deg, var(--gcsu-blue), var(--gcsu-green));
-            border: none;
-            border-radius: 25px;
-            padding: 0.5rem 1.5rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
         }
-        
+
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 51, 153, 0.3);
+            background-color: #ff5722;
+            border-color: #ff5722;
         }
-        
+
         .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
+            background-color: var(--card-bg);
+            border: 1px solid #343536;
+            color: var(--text-primary);
         }
-        
-        .card:hover {
-            transform: translateY(-5px);
+
+        .form-control, .form-select {
+            background-color: var(--card-bg);
+            border: 1px solid #343536;
+            color: var(--text-primary);
         }
-        
-        h1, h2, h3 {
-            color: var(--gcsu-blue);
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+            opacity: 1;
         }
-        
-        .table {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+        .form-control:focus, .form-select:focus {
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 69, 0, 0.25);
         }
-        
-        .table thead th {
-            background: linear-gradient(90deg, var(--gcsu-blue), var(--gcsu-green));
-            color: white;
-            border: none;
+
+        .alert {
+            border-radius: 8px;
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dropdown-menu {
+            background-color: var(--card-bg);
+            border: 1px solid #343536;
+        }
+
+        .dropdown-item {
+            color: var(--text-primary);
+        }
+
+        .dropdown-item:hover {
+            background-color: #343536;
+            color: var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid #343536;
+            padding: 40px 0 20px 0;
+            margin-top: 40px;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--primary-color);
+        }
+
+        footer .footer-section {
+            margin-bottom: 20px;
+        }
+
+        footer .footer-section h5 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
             font-weight: 600;
         }
+
+        footer .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        footer .footer-links li {
+            margin-bottom: 8px;
+        }
     </style>
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-gcsu">
-        <a class="navbar-brand" href="{{ url_for('index') }}">
-            <i class="fas fa-home me-2"></i>GCSU MIS Starter Kit
-        </a>
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('about') }}">
-                        <i class="fas fa-info-circle me-1"></i>About
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('examples.show_examples') }}">
-                        <i class="fas fa-database me-1"></i>Examples
-                    </a>
-                </li>
-            </ul>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                <i class="bi bi-emoji-laughing"></i> Meme Finder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('main.feed') }}">
+                                <i class="bi bi-house-door"></i> Feed
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('main.saved_memes') }}">
+                                <i class="bi bi-bookmark"></i> Saved
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <!-- Search form -->
+                {% if current_user.is_authenticated %}
+                <form class="d-flex me-3" action="{{ url_for('main.search') }}" method="get">
+                    <input class="form-control me-2" type="search" name="q" placeholder="Search memes..." aria-label="Search">
+                    <button class="btn btn-outline-primary" type="submit">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </form>
+                {% endif %}
+
+                <ul class="navbar-nav">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ url_for('profile.view') }}">Profile</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('profile.edit') }}">Edit Profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Logout</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('auth.register') }}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <div class="container">
-        <!-- Flash Messages -->
+    <!-- Flash Messages -->
+    <div class="container-main mt-3">
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show mt-3" role="alert">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
                         {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 {% endfor %}
             {% endif %}
         {% endwith %}
-        
-        {% block content %}{% endblock %}
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main Content -->
+    <main class="container-main">
+        {% block content %}{% endblock %}
+    </main>
 
-    {% block scripts %}{% endblock %}
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 footer-section">
+                    <h5><i class="bi bi-emoji-laughing"></i> Meme Finder</h5>
+                    <p>Discover and save the best memes from Reddit.</p>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        {% if current_user.is_authenticated %}
+                            <li><a href="{{ url_for('main.feed') }}"><i class="bi bi-house-door"></i> Feed</a></li>
+                            <li><a href="{{ url_for('main.saved_memes') }}"><i class="bi bi-bookmark"></i> Saved Memes</a></li>
+                            <li><a href="{{ url_for('profile.view') }}"><i class="bi bi-person"></i> Profile</a></li>
+                        {% else %}
+                            <li><a href="{{ url_for('main.index') }}"><i class="bi bi-house-door"></i> Home</a></li>
+                            <li><a href="{{ url_for('auth.login') }}"><i class="bi bi-box-arrow-in-right"></i> Login</a></li>
+                            <li><a href="{{ url_for('auth.register') }}"><i class="bi bi-person-plus"></i> Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h5>Browse</h5>
+                    <ul class="footer-links">
+                        {% if current_user.is_authenticated %}
+                            <li><a href="{{ url_for('main.feed', sort='hot') }}"><i class="bi bi-fire"></i> Hot Memes</a></li>
+                            <li><a href="{{ url_for('main.feed', sort='new') }}"><i class="bi bi-clock"></i> New Memes</a></li>
+                            <li><a href="{{ url_for('main.feed', sort='top') }}"><i class="bi bi-trophy"></i> Top Memes</a></li>
+                            <li><a href="{{ url_for('main.feed', sort='rising') }}"><i class="bi bi-graph-up"></i> Rising Memes</a></li>
+                        {% else %}
+                            <li><i class="bi bi-fire"></i> Hot Memes</li>
+                            <li><i class="bi bi-clock"></i> New Memes</li>
+                            <li><i class="bi bi-trophy"></i> Top Memes</li>
+                            <li><i class="bi bi-graph-up"></i> Rising Memes</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: #343536; margin: 20px 0;">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Meme Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
 

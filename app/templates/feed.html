@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Feed - Meme Finder{% endblock %}
+
+{% block extra_css %}
+<style>
+    .meme-card {
+        margin-bottom: 20px;
+        transition: transform 0.2s;
+    }
+    .meme-card:hover {
+        transform: translateY(-5px);
+    }
+    .meme-img {
+        width: 100%;
+        max-height: 600px;
+        object-fit: contain;
+        background-color: #000;
+    }
+    .save-btn {
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2><i class="bi bi-fire"></i> Meme Feed</h2>
+    </div>
+</div>
+
+<!-- Filter Controls -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="GET" class="row g-2">
+            <div class="col-auto">
+                <label class="form-label">Sort:</label>
+                <select name="sort" class="form-select" onchange="this.form.submit()">
+                    <option value="hot" {% if sort == 'hot' %}selected{% endif %}>Hot</option>
+                    <option value="new" {% if sort == 'new' %}selected{% endif %}>New</option>
+                    <option value="top" {% if sort == 'top' %}selected{% endif %}>Top</option>
+                    <option value="rising" {% if sort == 'rising' %}selected{% endif %}>Rising</option>
+                </select>
+            </div>
+            {% if sort == 'top' %}
+            <div class="col-auto">
+                <label class="form-label">Time:</label>
+                <select name="time" class="form-select" onchange="this.form.submit()">
+                    <option value="hour" {% if time_filter == 'hour' %}selected{% endif %}>Hour</option>
+                    <option value="day" {% if time_filter == 'day' %}selected{% endif %}>Day</option>
+                    <option value="week" {% if time_filter == 'week' %}selected{% endif %}>Week</option>
+                    <option value="month" {% if time_filter == 'month' %}selected{% endif %}>Month</option>
+                    <option value="year" {% if time_filter == 'year' %}selected{% endif %}>Year</option>
+                    <option value="all" {% if time_filter == 'all' %}selected{% endif %}>All Time</option>
+                </select>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<!-- Memes Grid -->
+<div class="row">
+    {% if memes %}
+        {% for meme in memes %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card meme-card">
+                <img src="{{ meme.url }}" class="card-img-top meme-img" alt="{{ meme.title }}" loading="lazy">
+                <div class="card-body">
+                    <h5 class="card-title">{{ meme.title }}</h5>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <i class="bi bi-arrow-up"></i> {{ meme.score }}
+                            | <i class="bi bi-chat"></i> {{ meme.num_comments }}
+                            | by u/{{ meme.author }}
+                        </small>
+                    </p>
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ meme.permalink }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-reddit"></i> View on Reddit
+                        </a>
+                        {% if meme.id in saved_reddit_ids %}
+                        <button class="btn btn-sm btn-success save-btn" id="save-btn-{{ meme.id }}" disabled>
+                            <i class="bi bi-check-circle"></i> Saved
+                        </button>
+                        {% else %}
+                        <button class="btn btn-sm btn-primary save-btn" id="save-btn-{{ meme.id }}"
+                                onclick="saveMeme(this, '{{ meme.id }}', '{{ meme.title|replace("'", "\\'") }}', '{{ meme.url }}', '{{ meme.author }}', '{{ meme.subreddit }}', {{ meme.score }})">
+                            <i class="bi bi-bookmark"></i> Save
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No memes found. Try changing the filters!
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function saveMeme(button, redditId, title, url, author, subreddit, score) {
+    fetch('/save_meme', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            reddit_id: redditId,
+            title: title,
+            url: url,
+            author: author,
+            subreddit: subreddit,
+            score: score
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Change button to green and update text
+            button.classList.remove('btn-primary');
+            button.classList.add('btn-success');
+            button.innerHTML = '<i class="bi bi-check-circle"></i> Saved';
+            button.disabled = true;
+        } else {
+            // If already saved, just mark it as saved
+            if (data.message.includes('already')) {
+                button.classList.remove('btn-primary');
+                button.classList.add('btn-success');
+                button.innerHTML = '<i class="bi bi-check-circle"></i> Saved';
+                button.disabled = true;
+            }
+            console.log(data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+</script>
+{% endblock %}

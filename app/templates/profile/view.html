@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Meme Finder{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-card h2,
+    .profile-card h5,
+    .profile-card p {
+        color: var(--text-primary) !important;
+    }
+    .profile-card .text-muted {
+        color: var(--text-secondary) !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card p-4 profile-card">
+            <div class="text-center mb-4">
+                {% if user.avatar_url %}
+                    <img src="{{ user.avatar_url }}" class="rounded-circle mb-3" width="150" height="150" alt="Avatar">
+                {% else %}
+                    <i class="bi bi-person-circle" style="font-size: 150px; color: var(--primary-color);"></i>
+                {% endif %}
+                <h2>{{ user.username }}</h2>
+                <p class="text-muted">{{ user.email }}</p>
+            </div>
+
+            {% if user.bio %}
+            <div class="mb-4">
+                <h5>Bio</h5>
+                <p>{{ user.bio }}</p>
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <small class="text-muted">
+                    <i class="bi bi-calendar"></i> Member since {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'Unknown' }}
+                </small>
+            </div>
+
+            <div class="text-center">
+                <a href="{{ url_for('profile.edit') }}" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Edit Profile
+                </a>
+                <a href="{{ url_for('main.saved_memes') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-bookmark"></i> View Saved Memes
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
